@@ -1,0 +1,831 @@
+/* Layout and visual system for the sweater SVG/WebGL editor.
+   The feature logic lives in src/features/sweater-editor; this file only owns
+   page layout, inspector controls, canvas framing and responsive constraints. */
+
+:root {
+  --editor-page-offset: clamp(118px, 13vw, 182px);
+  --editor-space-1: 4px;
+  --editor-space-2: 8px;
+  --editor-space-3: 12px;
+  --editor-space-4: 16px;
+  --editor-space-5: 20px;
+  --editor-space-6: 24px;
+  --editor-space-7: 32px;
+  --editor-radius-1: 14px;
+  --editor-radius-2: 18px;
+  --editor-radius-3: 24px;
+  --editor-radius-4: 30px;
+  --editor-radius-5: 36px;
+  --editor-radius-pill: 999px;
+  --editor-control-height: 44px;
+  --editor-bg: #ebe6de;
+  --editor-surface-0: rgba(255, 252, 247, 0.98);
+  --editor-surface-1: rgba(255, 255, 255, 0.82);
+  --editor-surface-2: rgba(248, 242, 247, 0.82);
+  --editor-surface-3: rgba(255, 255, 255, 0.94);
+  --editor-outline-soft: rgba(72, 54, 65, 0.08);
+  --editor-outline: rgba(72, 54, 65, 0.14);
+  --editor-outline-strong: rgba(72, 54, 65, 0.24);
+  --editor-text: #342630;
+  --editor-muted: #756472;
+  --editor-accent: #9b5b87;
+  --editor-accent-strong: #7f456e;
+  --editor-accent-soft: rgba(155, 91, 135, 0.14);
+  --editor-hover-layer: rgba(127, 69, 110, 0.06);
+  --editor-press-layer: rgba(127, 69, 110, 0.12);
+  --editor-active-layer: rgba(127, 69, 110, 0.16);
+  --editor-shadow-1: 0 12px 28px rgba(70, 46, 58, 0.08);
+  --editor-shadow-2: 0 26px 56px rgba(70, 46, 58, 0.14);
+  --editor-focus-ring: 0 0 0 3px rgba(155, 91, 135, 0.16);
+}
+
+.sweater-editor-page {
+  padding-top: var(--editor-page-offset);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(255, 233, 193, 0.72), transparent 24%),
+    radial-gradient(circle at 86% 12%, rgba(243, 211, 228, 0.78), transparent 20%),
+    linear-gradient(180deg, #f4eee4 0%, var(--editor-bg) 44%, #f3efe9 100%);
+}
+
+/* Main split: sticky inspector on the left, render stage on the right. */
+.sweater-editor {
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+  gap: var(--editor-space-6);
+  padding: 28px 22px 44px;
+  min-height: calc(100vh - var(--editor-page-offset));
+  color: var(--editor-text);
+}
+
+.sweater-editor__inspector {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--editor-page-offset) + 20px);
+  max-height: calc(100vh - var(--editor-page-offset) - 32px);
+  overflow-y: auto;
+  padding: var(--editor-space-5);
+  border: 1px solid var(--editor-outline);
+  border-radius: var(--editor-radius-4);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 252, 247, 0.88)),
+    rgba(255, 255, 255, 0.5);
+  box-shadow: var(--editor-shadow-2);
+  backdrop-filter: blur(22px);
+}
+
+.sweater-editor__hero {
+  display: grid;
+  gap: var(--editor-space-3);
+  margin-bottom: var(--editor-space-5);
+}
+
+.sweater-editor__eyebrow,
+.sweater-editor__stage-kicker {
+  margin: 0;
+  color: var(--editor-muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sweater-editor__hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.24rem + 1.7vw, 2.85rem);
+  line-height: 0.98;
+  font-weight: 700;
+}
+
+.sweater-editor__lead {
+  margin: 0;
+  color: var(--editor-muted);
+  line-height: 1.58;
+}
+
+.sweater-editor__summary-card {
+  display: grid;
+  gap: var(--editor-space-3);
+  padding: var(--editor-space-4);
+  border-radius: var(--editor-radius-3);
+  border: 1px solid rgba(127, 69, 110, 0.12);
+  background: linear-gradient(180deg, rgba(255, 245, 250, 0.95), rgba(255, 255, 255, 0.78));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sweater-editor__summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editor-space-3);
+}
+
+.sweater-editor__summary-head strong {
+  font-size: 1rem;
+}
+
+.sweater-editor__summary-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--editor-radius-pill);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(127, 69, 110, 0.14);
+  color: var(--editor-accent-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sweater-editor__summary-meta,
+.sweater-editor__stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__summary-meta span,
+.sweater-editor__stage-meta span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--editor-radius-pill);
+  background: var(--editor-surface-2);
+  border: 1px solid var(--editor-outline-soft);
+  color: var(--editor-muted);
+  font-size: 0.82rem;
+}
+
+/* Inspector sections and controls. */
+.sweater-editor__section {
+  display: grid;
+  gap: var(--editor-space-3);
+  margin-bottom: var(--editor-space-3);
+  border-radius: var(--editor-radius-3);
+  border: 1px solid var(--editor-outline-soft);
+  background: var(--editor-surface-1);
+  box-shadow: var(--editor-shadow-1);
+}
+
+.sweater-editor__section.is-active {
+  border-color: rgba(127, 69, 110, 0.28);
+  box-shadow:
+    var(--editor-shadow-1),
+    0 0 0 1px rgba(127, 69, 110, 0.08);
+}
+
+.sweater-editor__section.is-collapsible {
+  overflow: hidden;
+}
+
+.sweater-editor__section:not(.is-collapsible) {
+  padding: var(--editor-space-4);
+}
+
+.sweater-editor__section-toggle {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--editor-space-4);
+  padding: var(--editor-space-4);
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.sweater-editor__section-toggle:hover {
+  background: linear-gradient(180deg, var(--editor-hover-layer), rgba(255, 255, 255, 0));
+}
+
+.sweater-editor__section-toggle:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(127, 69, 110, 0.12), var(--editor-focus-ring);
+}
+
+.sweater-editor__section-header {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sweater-editor__section-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sweater-editor__section-header p {
+  margin: 0;
+  color: var(--editor-muted);
+  font-size: 0.9rem;
+  line-height: 1.46;
+}
+
+.sweater-editor__section-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--editor-radius-pill);
+  background: var(--editor-surface-2);
+  border: 1px solid var(--editor-outline-soft);
+  color: var(--editor-accent-strong);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sweater-editor__section-content {
+  display: grid;
+  gap: var(--editor-space-3);
+  padding: 0 var(--editor-space-4) var(--editor-space-4);
+}
+
+.sweater-editor__segmented {
+  display: grid;
+  grid-template-columns: repeat(var(--segment-columns, 2), minmax(0, 1fr));
+  gap: var(--editor-space-1);
+  padding: var(--editor-space-1);
+  border-radius: var(--editor-radius-2);
+  background: var(--editor-surface-2);
+  border: 1px solid var(--editor-outline-soft);
+}
+
+.sweater-editor__segmented button,
+.sweater-editor__button-row button,
+.sweater-editor__mode-card,
+.sweater-editor__toggle-card,
+.sweater-editor__yarn-card,
+.sweater-editor__part-button,
+.sweater-editor__part-chip {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--editor-outline-soft);
+  background: var(--editor-surface-3);
+  color: var(--editor-text);
+  border-radius: var(--editor-radius-2);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.sweater-editor__segmented button,
+.sweater-editor__button-row button {
+  min-height: 52px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.28;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sweater-editor__mode-card,
+.sweater-editor__toggle-card,
+.sweater-editor__yarn-card,
+.sweater-editor__part-button,
+.sweater-editor__part-chip {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  text-align: left;
+}
+
+.sweater-editor__segmented button:hover,
+.sweater-editor__button-row button:hover,
+.sweater-editor__mode-card:hover,
+.sweater-editor__toggle-card:hover,
+.sweater-editor__yarn-card:hover,
+.sweater-editor__part-button:hover,
+.sweater-editor__part-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(127, 69, 110, 0.22);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92)),
+    var(--editor-hover-layer);
+  box-shadow: var(--editor-shadow-1);
+}
+
+.sweater-editor__segmented button:active,
+.sweater-editor__button-row button:active,
+.sweater-editor__mode-card:active,
+.sweater-editor__toggle-card:active,
+.sweater-editor__yarn-card:active,
+.sweater-editor__part-button:active,
+.sweater-editor__part-chip:active {
+  transform: translateY(0);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 253, 0.98), rgba(255, 255, 255, 0.92)),
+    var(--editor-press-layer);
+}
+
+.sweater-editor__segmented button:focus-visible,
+.sweater-editor__button-row button:focus-visible,
+.sweater-editor__mode-card:focus-visible,
+.sweater-editor__toggle-card:focus-visible,
+.sweater-editor__yarn-card:focus-visible,
+.sweater-editor__part-button:focus-visible,
+.sweater-editor__part-chip:focus-visible,
+.sweater-editor__control input:focus-visible,
+.sweater-editor__color-field input:focus-visible {
+  outline: none;
+  box-shadow: var(--editor-focus-ring);
+}
+
+.sweater-editor__segmented button.is-active,
+.sweater-editor__mode-card.is-active,
+.sweater-editor__toggle-card.is-active,
+.sweater-editor__yarn-card.is-active,
+.sweater-editor__part-button.is-active,
+.sweater-editor__part-chip.is-active {
+  border-color: rgba(127, 69, 110, 0.34);
+  background:
+    linear-gradient(180deg, rgba(255, 245, 250, 0.98), rgba(255, 255, 255, 0.94)),
+    var(--editor-active-layer);
+  box-shadow:
+    0 10px 22px rgba(96, 58, 84, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--editor-accent-strong);
+}
+
+.sweater-editor__mode-grid,
+.sweater-editor__yarn-grid,
+.sweater-editor__toggle-grid {
+  display: grid;
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__mode-card strong,
+.sweater-editor__toggle-card span,
+.sweater-editor__yarn-card strong,
+.sweater-editor__part-button strong,
+.sweater-editor__part-chip strong {
+  font-size: 0.96rem;
+}
+
+.sweater-editor__mode-card span,
+.sweater-editor__toggle-card small,
+.sweater-editor__yarn-card span,
+.sweater-editor__part-button span,
+.sweater-editor__part-chip span {
+  color: var(--editor-muted);
+  line-height: 1.42;
+}
+
+.sweater-editor__button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__part-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__part-chip {
+  min-height: 88px;
+  min-width: 150px;
+}
+
+.sweater-editor__control {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--editor-radius-2);
+  border: 1px solid var(--editor-outline-soft);
+  background: var(--editor-surface-3);
+}
+
+.sweater-editor__control-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--editor-space-3);
+}
+
+.sweater-editor__control-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sweater-editor__control-label {
+  display: block;
+  font-weight: 600;
+}
+
+.sweater-editor__control-description {
+  display: block;
+  color: var(--editor-muted);
+  font-size: 0.84rem;
+  line-height: 1.44;
+}
+
+.sweater-editor__value-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--editor-control-height);
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px solid var(--editor-outline);
+  background: var(--editor-surface-0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.74);
+}
+
+.sweater-editor__value-wrap:focus-within,
+.sweater-editor__color-input-shell:focus-within {
+  border-color: rgba(127, 69, 110, 0.34);
+  box-shadow: var(--editor-focus-ring);
+}
+
+.sweater-editor__value-wrap input {
+  width: 62px;
+  border: none;
+  background: transparent;
+  color: var(--editor-text);
+  font: inherit;
+  font-weight: 700;
+}
+
+.sweater-editor__value-wrap input:focus {
+  outline: none;
+}
+
+.sweater-editor__value-unit {
+  color: var(--editor-muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sweater-editor__slider-shell {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.sweater-editor__control input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--editor-accent-strong);
+  cursor: pointer;
+}
+
+.sweater-editor__control-range-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--editor-space-2);
+  color: var(--editor-muted);
+  font-size: 0.76rem;
+}
+
+.sweater-editor__color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__color-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sweater-editor__inline-note {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--editor-outline-soft);
+  border-radius: var(--editor-radius-2);
+  background: var(--editor-surface-3);
+  color: var(--editor-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.sweater-editor__color-field {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--editor-radius-2);
+  background: var(--editor-surface-3);
+  border: 1px solid var(--editor-outline-soft);
+}
+
+.sweater-editor__color-field span {
+  font-size: 0.82rem;
+  color: var(--editor-muted);
+}
+
+.sweater-editor__color-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--editor-control-height);
+  padding: 6px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--editor-outline);
+  background: var(--editor-surface-0);
+}
+
+.sweater-editor__color-input-shell input {
+  width: 42px;
+  min-width: 42px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.sweater-editor__color-input-shell code {
+  color: var(--editor-text);
+  font-size: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.sweater-editor__metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__metrics-grid div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border-radius: var(--editor-radius-2);
+  background: var(--editor-surface-3);
+  border: 1px solid var(--editor-outline-soft);
+}
+
+.sweater-editor__metrics-grid span {
+  color: var(--editor-muted);
+  font-size: 0.82rem;
+}
+
+.sweater-editor__metrics-grid strong {
+  font-size: 1rem;
+}
+
+.sweater-editor__section-subtitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--editor-muted);
+}
+
+.sweater-editor__knitting-map {
+  display: grid;
+  gap: var(--editor-space-2);
+}
+
+.sweater-editor__knitting-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--editor-radius-2);
+  border: 1px solid var(--editor-outline-soft);
+  background: var(--editor-surface-3);
+}
+
+.sweater-editor__knitting-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sweater-editor__knitting-head span,
+.sweater-editor__knitting-meta span,
+.sweater-editor__knitting-copy {
+  color: var(--editor-muted);
+  font-size: 0.84rem;
+  line-height: 1.44;
+}
+
+.sweater-editor__knitting-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sweater-editor__knitting-copy {
+  margin: 0;
+}
+
+.sweater-editor__notes {
+  padding: 12px 14px;
+  border-radius: var(--editor-radius-2);
+  background: rgba(127, 69, 110, 0.08);
+  border: 1px solid rgba(127, 69, 110, 0.12);
+}
+
+.sweater-editor__notes p {
+  margin: 0;
+  color: var(--editor-muted);
+  font-size: 0.84rem;
+  line-height: 1.52;
+}
+
+.sweater-editor__notes p + p {
+  margin-top: 6px;
+}
+
+/* Render stage: top summary/navigation panels plus SVG/WebGL canvas area. */
+.sweater-editor__stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+
+.sweater-editor__stage-topbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: var(--editor-space-4);
+  align-items: start;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sweater-editor__stage-panel {
+  display: grid;
+  gap: var(--editor-space-3);
+  min-height: 100%;
+  padding: 18px 22px;
+  border: 1px solid var(--editor-outline-soft);
+  border-radius: var(--editor-radius-4);
+  background: rgba(255, 252, 247, 0.88);
+  box-shadow: var(--editor-shadow-1);
+}
+
+.sweater-editor__stage-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.sweater-editor__stage-copy strong {
+  display: block;
+  font-size: 1.08rem;
+}
+
+.sweater-editor__stage-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--editor-space-2);
+}
+
+/* Shared canvas frame. SVG uses inner padding; WebGL overrides it to fill canvas. */
+.sweater-editor__canvas-frame {
+  position: relative;
+  min-height: 720px;
+  padding: 26px;
+  border-radius: var(--editor-radius-5);
+  border: 1px solid var(--editor-outline-soft);
+  background:
+    radial-gradient(circle at 22% 10%, rgba(255, 244, 221, 0.95), transparent 18%),
+    radial-gradient(circle at 80% 9%, rgba(255, 221, 235, 0.88), transparent 16%),
+    linear-gradient(180deg, rgba(254, 251, 246, 0.96) 0%, rgba(244, 238, 231, 0.94) 100%);
+  box-shadow: var(--editor-shadow-2);
+  overflow: hidden;
+}
+
+.sweater-editor__canvas-frame::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.24)),
+    repeating-linear-gradient(
+      120deg,
+      rgba(133, 91, 109, 0.04) 0,
+      rgba(133, 91, 109, 0.04) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  pointer-events: none;
+}
+
+.sweater-editor__canvas-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* WebGL view captures pointer drag for model rotation. */
+.sweater-editor__canvas-frame--webgl {
+  min-height: 720px;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.sweater-editor__canvas-frame--webgl:active {
+  cursor: grabbing;
+}
+
+.sweater-editor__canvas-frame--webgl:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--editor-shadow-2),
+    var(--editor-focus-ring);
+}
+
+.sweater-editor__webgl-surface {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 720px;
+}
+
+@media (max-width: 1240px) {
+  .sweater-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .sweater-editor__inspector {
+    position: static;
+    max-height: none;
+  }
+
+  .sweater-editor__stage {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 920px) {
+  .sweater-editor {
+    padding: 18px 14px 32px;
+  }
+
+  .sweater-editor__stage-topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .sweater-editor__stage-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .sweater-editor__part-grid,
+  .sweater-editor__color-grid,
+  .sweater-editor__metrics-grid,
+  .sweater-editor__knitting-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .sweater-editor__canvas-frame {
+    min-height: 520px;
+    padding: 16px;
+  }
+
+  .sweater-editor__canvas-frame--webgl {
+    min-height: 520px;
+    padding: 0;
+  }
+
+  .sweater-editor__webgl-surface {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sweater-editor__segmented {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sweater-editor__control-top {
+    flex-direction: column;
+  }
+
+  .sweater-editor__summary-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sweater-editor__knitting-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sweater-editor__part-chip {
+    min-width: 0;
+    width: 100%;
+  }
+}

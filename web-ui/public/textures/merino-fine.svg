@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="32" viewBox="0 0 24 32">
+  <!-- Тонкая мериносовая гладь: мелкие чёткие V-петли -->
+  <g opacity="0.42">
+    <!-- Ряд 1 -->
+    <path d="M0,8 C0,2 6,2 6,8" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M6,8 C6,2 12,2 12,8" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M12,8 C12,2 18,2 18,8" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M18,8 C18,2 24,2 24,8" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <!-- Тени ряд 1 -->
+    <path d="M0,9.5 C0,4 6,4 6,9.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M6,9.5 C6,4 12,4 12,9.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M12,9.5 C12,4 18,4 18,9.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M18,9.5 C18,4 24,4 24,9.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <!-- Ряд 2 (смещение на пол-петли) -->
+    <path d="M-3,24 C-3,18 3,18 3,24" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M3,24 C3,18 9,18 9,24" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M9,24 C9,18 15,18 15,24" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M15,24 C15,18 21,18 21,24" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <path d="M21,24 C21,18 27,18 27,24" stroke="rgba(255,255,255,0.35)" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+    <!-- Тени ряд 2 -->
+    <path d="M-3,25.5 C-3,20 3,20 3,25.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M3,25.5 C3,20 9,20 9,25.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M9,25.5 C9,20 15,20 15,25.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M15,25.5 C15,20 21,20 21,25.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+    <path d="M21,25.5 C21,20 27,20 27,25.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none"/>
+  </g>
+</svg>

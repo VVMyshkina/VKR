@@ -1,0 +1,124 @@
+﻿:root {
+  --color-brand: #073384;
+  --color-accent: #7ba5ff;
+  --color-accent-strong: #5b8aef;
+  --color-warm-start: #ffef40;
+  --color-warm-end: #ffd152;
+  --color-text: #14213d;
+  --color-toast-bg: rgba(20, 33, 61, 0.92);
+  --color-toast-success: #9be37a;
+  --color-toast-error: #ff8e72;
+  --color-toast-info: #9dc3ff;
+  --shadow-card: 0 1.2vw 2.8vw rgba(7, 51, 132, 0.08);
+  --header-offset-desktop: 11.2vw;
+  --header-offset-mobile: 16vw;
+  --page-side-desktop: 4vw;
+  --page-side-mobile: 6vw;
+  color-scheme: light;
+  color: var(--color-text);
+  background: #f8f6ef;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(255, 239, 64, 0.38), transparent 28vw),
+    radial-gradient(circle at top right, rgba(123, 165, 255, 0.2), transparent 26vw),
+    #f8f6ef;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: transparent;
+  color: var(--color-text);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  flex: 1 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.toast-stack {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1200;
+  display: grid;
+  gap: 0.75rem;
+  max-width: min(28rem, calc(100vw - 2rem));
+}
+
+.toast {
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: var(--color-toast-bg);
+  box-shadow: 0 0.75rem 2rem rgba(20, 33, 61, 0.18);
+}
+
+.toast-success {
+  border-left: 0.35rem solid var(--color-toast-success);
+}
+
+.toast-error {
+  border-left: 0.35rem solid var(--color-toast-error);
+}
+
+.toast-info {
+  border-left: 0.35rem solid var(--color-toast-info);
+}
+
+@media (max-width: 768px) {
+  .toast-stack {
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+}

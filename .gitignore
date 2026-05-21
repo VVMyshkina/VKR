@@ -1,0 +1,30 @@
+# Environment variables — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# Go build artifacts
+api/app
+api/petelka-api
+api/docs/
+
+# Go test cache
+api/tmp/
+
+# Node / Frontend
+web-ui/node_modules/
+web-ui/dist/
+web-ui/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+*.log

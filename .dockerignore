@@ -1,0 +1,24 @@
+# Git
+.git
+.gitignore
+
+# Secrets
+.env
+.env.*
+
+# Node modules (rebuilt inside Docker)
+web-ui/node_modules/
+web-ui/dist/
+
+# Go build artifacts
+api/app
+api/docs/
+api/tmp/
+
+# CI/CD
+.github/
+
+# Docs & misc
+*.md
+*.log
+README.md

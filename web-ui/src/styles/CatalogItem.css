@@ -1,0 +1,204 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 15vw;
+    height: 22.65625vw;
+    border-radius: 1.1vw;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.product-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-image-container {
+    position: relative;
+    width: 15vw;
+    background-color: #D8D8D8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image {
+    width: 15vw;
+    height: 15.625vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image img,
+.image-skeleton {
+    width: 15vw;
+    height: 15.625vw;
+    object-fit: cover;
+}
+
+.cart-icon-overlay {
+    position: absolute;
+    top: 1.2vw;
+    right: 1.2vw;
+    width: 2vw;
+    height: 1.67vw;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    z-index: 2;
+    box-shadow: none;
+}
+
+.cart-icon-catalog-item {
+    width: 2vw;
+    height: 1.67vw;
+}
+
+.product-info-bottom-catalogitem {
+    display: flex;
+    flex-direction: column;
+    width: 15vw;
+    height: 10vw;
+    background-color: #7BA5FF;
+    color: #ffffff;
+    align-items: flex-start;
+}
+
+.product-price-catalogitem {
+    margin-left: 1.3vw;
+    margin-top: 0.9vw;
+    margin-bottom: 0 !important;
+    font-size: 1.3vw;
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+    color: white !important;
+}
+
+.product-name-bottom-catalogitem {
+    margin-left: 1.3vw;
+    margin-top: 0.45vw;
+    font-size: 1vw;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .product-card {
+        width: 20.2vw;
+        height: 31.4vw;
+        border-radius: 1.8vw;
+        box-shadow: 0 0.8vw 1.8vw rgba(7, 51, 132, 0.16);
+    }
+
+    .product-image-container,
+    .product-image,
+    .product-image img,
+    .image-skeleton {
+        width: 20.2vw;
+    }
+
+    .product-image,
+    .product-image img,
+    .image-skeleton {
+        height: 22.4vw;
+    }
+
+    .cart-icon-overlay {
+        top: 0.9vw;
+        right: 0.9vw;
+        width: 3.6vw;
+        height: 3vw;
+    }
+
+    .cart-icon-catalog-item {
+        width: 3.6vw;
+        height: 3vw;
+        filter: brightness(0) invert(1);
+    }
+
+    .product-info-bottom-catalogitem {
+        width: 20.2vw;
+        height: 9vw;
+        padding: 1.1vw 1.2vw 1.15vw;
+        justify-content: flex-start;
+    }
+
+    .product-price-catalogitem {
+        order: 2;
+        margin-left: 0;
+        margin-top: 0.55vw;
+        font-size: 2.15vw;
+        line-height: 1.05;
+    }
+
+    .product-name-bottom-catalogitem {
+        order: 1;
+        margin-left: 0;
+        margin-top: 0;
+        font-size: 1.68vw;
+        line-height: 1.15;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@media (max-width: 520px) {
+    .product-card {
+        width: 26.4vw;
+        height: 39.6vw;
+        border-radius: 2.3vw;
+    }
+
+    .product-image-container,
+    .product-image,
+    .product-image img,
+    .image-skeleton {
+        width: 26.4vw;
+    }
+
+    .product-image,
+    .product-image img,
+    .image-skeleton {
+        height: 28.8vw;
+    }
+
+    .cart-icon-overlay {
+        top: 1.15vw;
+        right: 1.15vw;
+        width: 4.6vw;
+        height: 3.9vw;
+    }
+
+    .cart-icon-catalog-item {
+        width: 4.6vw;
+        height: 3.9vw;
+    }
+
+    .product-info-bottom-catalogitem {
+        width: 26.4vw;
+        height: 10.8vw;
+        padding: 1.45vw 1.5vw 1.5vw;
+    }
+
+    .product-name-bottom-catalogitem {
+        font-size: 2.2vw;
+    }
+
+    .product-price-catalogitem {
+        margin-top: 0.75vw;
+        font-size: 2.75vw;
+    }
+}

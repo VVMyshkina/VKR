@@ -1,0 +1,8 @@
+<svg width="300" height="200" viewBox="0 0 300 400">
+    <path
+            d="M 60 50 L 60 350 L 75 380 L 225 380 L 240 350 L 240 50 L 220 30 L 190 20 L 160 15 L 140 15 L 110 20 L 80 30 Z"
+            fill="#ffffff"
+            stroke="#000000"
+            strokeWidth="2.5"
+    />
+</svg>

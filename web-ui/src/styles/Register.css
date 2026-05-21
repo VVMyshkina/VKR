@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .register-container {
+        margin-top: var(--header-offset-mobile);
+        padding: 6vw 4vw 10vw;
+    }
+
+    .register-title {
+        width: 100%;
+        margin-bottom: 5vw;
+        font-size: 8vw;
+        text-align: left;
+    }
+
+    .register-form {
+        max-width: none;
+        padding: 5vw 4.5vw;
+        border-radius: 5vw;
+        box-shadow: 0 3vw 8vw rgba(7, 51, 132, 0.1);
+    }
+
+    .register-field {
+        margin-bottom: 4vw;
+    }
+
+    .register-label {
+        margin-bottom: 2vw;
+        font-size: 3.5vw;
+    }
+
+    .register-input {
+        min-height: 12vw;
+        padding: 0 4vw;
+        border-radius: 3.5vw;
+        font-size: 3.7vw;
+    }
+
+    .register-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3vw;
+        margin-top: 5vw;
+    }
+
+    .register-submit-button {
+        min-height: 12vw;
+        border-radius: 4vw;
+        font-size: 4vw;
+    }
+
+    .register-login-text,
+    .register-login-link,
+    .register-error {
+        font-size: 3.4vw;
+    }
+}
+
+.register-container {
+    background: white;
+    padding: 2vw 4vw;
+    width: 100%;
+    margin-top: var(--header-offset-desktop);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-title {
+    font-size: 3.33vw;
+    font-weight: 500;
+    color: #073384;
+    text-align: center;
+    margin-bottom: 2vw;
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+}
+
+.register-form {
+    width: 100%;
+    max-width: 35vw;
+    background-color: #ffffff;
+    padding: 2vw;
+    border-radius: 1vw;
+    box-shadow: 0 0.2vw 0.5vw rgba(0, 0, 0, 0.1);
+}
+
+.register-field {
+    margin-bottom: 1.2vw;
+}
+
+.register-label {
+    display: block;
+    font-size: 1.1vw;
+    font-weight: 500;
+    color: #073384;
+    margin-bottom: 0.4vw;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.register-input {
+    width: 100%;
+    padding: 0.8vw 1vw;
+    font-size: 1.1vw;
+    color: #1f2937;
+    border: 2px solid #7BA5FF;
+    border-radius: 0.6vw;
+    box-shadow: none;
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.register-input:focus {
+    border-color: #073384;
+}
+
+.register-input-error {
+    border-color: #dc2626;
+}
+
+.register-error {
+    font-size: 0.9vw;
+    color: #dc2626;
+    margin-top: 0.3vw;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.register-error-form {
+    text-align: center;
+    margin-bottom: 0.8vw;
+}
+
+.register-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vw;
+}
+
+.register-submit-button {
+    width: 100%;
+    background-color: #7BA5FF;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 1vw 2vw;
+    border-radius: 2vw;
+    transition: background-color 0.2s ease;
+    text-align: center;
+    font-size: 1.2vw;
+    font-family: 'Montserrat', sans-serif;
+    border: none;
+    cursor: pointer;
+}
+
+.register-submit-button:hover {
+    background-color: #5B8AEF;
+}
+
+.register-login-text {
+    font-size: 1vw;
+    color: #4b5563;
+    text-align: center;
+    margin-top: 1vw;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.register-login-link {
+    color: #073384;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+    text-decoration: none;
+}
+
+.register-login-link:hover {
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .register-container {
+        margin-top: var(--header-offset-mobile);
+        padding: 4vw;
+    }
+
+    .register-title {
+        font-size: 7vw;
+        margin-bottom: 4vw;
+    }
+
+    .register-form {
+        max-width: 90vw;
+        padding: 4vw;
+        border-radius: 3vw;
+    }
+
+    .register-label {
+        font-size: 3.5vw;
+    }
+
+    .register-input {
+        font-size: 3.5vw;
+        padding: 2.5vw 3vw;
+        border-radius: 2vw;
+    }
+
+    .register-error {
+        font-size: 3vw;
+    }
+
+    .register-submit-button {
+        font-size: 3.5vw;
+        padding: 2.5vw 5vw;
+        border-radius: 4vw;
+    }
+
+    .register-login-text {
+        font-size: 3vw;
+    }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="56" viewBox="0 0 44 56">
+  <!-- Супер-объёмная пряжа: очень крупные грубые петли с выраженным рельефом -->
+  <g opacity="0.54">
+    <!-- Ряд 1 -->
+    <path d="M0,14 C0,3 11,3 11,14" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M11,14 C11,3 22,3 22,14" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M22,14 C22,3 33,3 33,14" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M33,14 C33,3 44,3 44,14" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <!-- Тени ряд 1 -->
+    <path d="M0,17 C0,7.5 11,7.5 11,17" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M11,17 C11,7.5 22,7.5 22,17" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M22,17 C22,7.5 33,7.5 33,17" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M33,17 C33,7.5 44,7.5 44,17" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <!-- Ряд 2 (смещение) -->
+    <path d="M-5.5,42 C-5.5,31 5.5,31 5.5,42" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M5.5,42 C5.5,31 16.5,31 16.5,42" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M16.5,42 C16.5,31 27.5,31 27.5,42" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M27.5,42 C27.5,31 38.5,31 38.5,42" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M38.5,42 C38.5,31 49.5,31 49.5,42" stroke="rgba(255,255,255,0.44)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <!-- Тени ряд 2 -->
+    <path d="M-5.5,45 C-5.5,35.5 5.5,35.5 5.5,45" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M5.5,45 C5.5,35.5 16.5,35.5 16.5,45" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M16.5,45 C16.5,35.5 27.5,35.5 27.5,45" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M27.5,45 C27.5,35.5 38.5,35.5 38.5,45" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+    <path d="M38.5,45 C38.5,35.5 49.5,35.5 49.5,45" stroke="rgba(0,0,0,0.22)" stroke-width="1.6" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,400 @@
+﻿.header-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 1000;
+}
+
+.header {
+    width: 100vw;
+    background: linear-gradient(to right, #FFEF40, #FFD152);
+    border: none;
+    border-radius: 0;
+    position: relative;
+}
+
+.header-top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.lower-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+}
+
+.current-page {
+    padding-left: 6vw;
+    font-size: 3.5vw;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    padding-right: 6vw;
+    font-size: 4vw;
+    color: #666;
+}
+
+.logo-svg {
+    width: 75vw;
+    height: auto;
+    margin-top: 0;
+    margin-left: 0;
+}
+
+.sign-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-sign {
+    margin-bottom: 0;
+    padding-left: 2.5vw;
+    font-family: 'Advent Pro', sans-serif;
+    font-size: 4vw;
+    color: #3517AE;
+    font-weight: 400;
+}
+
+.bottom-sign-2 {
+    margin-bottom: 1vw;
+    padding-left: 2.5vw;
+    font-family: 'Advent Pro', sans-serif;
+    font-size: 4vw;
+    color: #3517AE;
+    font-weight: 400;
+}
+
+.header-actions {
+    display: flex;
+    gap: 2.55vw;
+    margin-right: 4.3vw;
+    align-items: center;
+}
+
+.cart-link-header,
+.menu-toggle-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.4vw;
+    height: 3.4vw;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.cart-link-header {
+    position: relative;
+}
+
+.cart-icon-header {
+    display: flex;
+    width: 3.125vw;
+    height: auto;
+    padding-bottom: 0;
+    text-decoration: none;
+}
+
+.cart-count {
+    position: absolute;
+    top: -0.45vw;
+    right: -0.7vw;
+    min-width: 1.8vw;
+    padding: 0.15vw 0.4vw;
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7em;
+    line-height: 1;
+    text-align: center;
+}
+
+.menu-toggle {
+    display: flex;
+    width: 2.55vw;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    background: none;
+    color: #3517AE;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu-toggle:focus {
+    outline: none;
+}
+
+.menu-toggle:active {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.main-nav {
+    max-height: 0;
+    margin-left: auto;
+    overflow: hidden;
+    transition: max-height 0.2s ease;
+}
+
+.main-nav.open {
+    background: #FFEF40;
+    max-height: 110vw;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.main-nav a,
+.main-nav-action {
+    display: block;
+    width: 100%;
+    padding: 2vw 3vw;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: #333;
+    font-weight: bold;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+@media (min-width: 800px) {
+    .cart-icon {
+        width: 3vw;
+        font-size: 2.5em;
+    }
+
+    .menu-toggle {
+        margin-right: 5vw;
+        margin-left: 5vw;
+        font-size: 3em;
+    }
+}
+
+@media (min-width: 1024px) {
+    .logo-svg {
+        width: 45vw;
+        height: auto;
+        margin-top: 2vw;
+        margin-left: 1vw;
+    }
+
+    .bottom-sign {
+        padding-left: 3vw;
+        font-size: 1.5em;
+    }
+
+    .bottom-sign-2 {
+        padding-left: 0.3em;
+        font-size: 1.5em;
+    }
+
+    .current-page {
+        padding-left: 6vw;
+        font-size: 1.5em;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        padding-right: 6vw;
+        font-size: 1.5em;
+        color: #666;
+    }
+}
+
+@media (min-width: 1200px) {
+    .header {
+        min-height: var(--header-offset-desktop);
+    }
+
+    .logo {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo-svg {
+        width: 20vw;
+        height: auto;
+        margin-top: 1vw;
+        margin-left: 4vw;
+        margin-bottom: 0;
+    }
+
+    .sign-container {
+        flex-direction: row;
+    }
+
+    .bottom-sign {
+        margin-bottom: 0;
+        margin-left: 4.32vw;
+        padding-left: 0;
+        font-size: 1.77vw;
+        line-height: 1.77vw;
+        font-weight: 400;
+    }
+
+    .bottom-sign-2 {
+        padding-left: 0.5vw;
+        font-size: 1.77vw;
+        line-height: 1.77vw;
+        font-weight: 400;
+    }
+
+    .cart-icon-header {
+        width: 3.125vw;
+        padding-bottom: 0;
+    }
+
+    .menu-toggle {
+        width: 2.55vw;
+        margin-right: 0;
+        margin-left: 0;
+        font-size: 0;
+    }
+
+    .main-nav.open {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 27.3vw;
+        height: auto;
+        margin-top: 0;
+        background: #FFEF40;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+        padding: 1vw 0;
+    }
+
+    .main-nav a,
+    .main-nav-action {
+        padding: 0.9vw 2vw;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.3vw;
+        color: #073384;
+        font-weight: 500;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        min-height: var(--header-offset-mobile);
+    }
+
+    .header-top {
+        min-height: var(--header-offset-mobile);
+        flex-wrap: nowrap;
+        align-items: center;
+        padding: 2.5vw 4.25vw;
+    }
+
+    .logo {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45vw;
+        max-width: 72vw;
+    }
+
+    .logo-svg {
+        width: 27.3vw;
+        margin: 0;
+    }
+
+    .sign-container {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 0.45vw;
+        padding-left: 0;
+        white-space: nowrap;
+    }
+
+    .bottom-sign,
+    .bottom-sign-2 {
+        padding-left: 0;
+        margin-bottom: 0;
+        font-size: 1.95vw;
+        line-height: 1;
+        color: #073384;
+    }
+
+    .header-actions {
+        gap: 6vw;
+        margin-right: 0;
+        height: 100%;
+    }
+
+    .cart-icon-header {
+        width: 4.25vw;
+        padding-bottom: 0;
+    }
+
+    .cart-link-header,
+    .menu-toggle-button {
+        width: 5.6vw;
+        height: 5.6vw;
+    }
+
+    .cart-count {
+        top: -0.85vw;
+        right: -1vw;
+        min-width: 3.2vw;
+        padding: 0.35vw 0.55vw;
+        font-size: 1.7vw;
+    }
+
+    .menu-toggle {
+        width: 3.5vw;
+    }
+
+    .menu-toggle-button:hover,
+    .menu-toggle-button:focus,
+    .menu-toggle-button:focus-visible,
+    .main-nav-action:hover,
+    .main-nav-action:focus,
+    .main-nav-action:focus-visible {
+        border: none;
+        outline: none;
+        background: none;
+    }
+
+    .main-nav.open {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 50.25vw;
+        max-height: none;
+        padding: 5.75vw 0 3vw;
+        background: linear-gradient(to right, #FFEF40, #FFD152);
+    }
+
+    .main-nav a,
+    .main-nav-action {
+        padding: 0 0 4vw 6vw;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 3.5vw;
+        color: #073384;
+        font-weight: 400;
+    }
+}

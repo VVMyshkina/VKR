@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /cart
+Disallow: /admin
+Disallow: /redactor
+
+Sitemap: https://petelka.shop/sitemap.xml

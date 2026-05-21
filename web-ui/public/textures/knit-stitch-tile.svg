@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="16" viewBox="0 0 12 16">
+  <!-- Единичный элемент лицевой глади (stockinette stitch).
+       Содержит 2 ряда петель со смещением (brick pattern) для реалистичного вида.
+       Бесцветный — только opacity, используется как pattern fill поверх основного цвета.
+       Размер тайла: 1 петля шириной = 12 единиц, 2 ряда по 8 = 16 единиц. -->
+
+  <!-- === РЯД 1: V-петля по центру (x=6, y=0..8) === -->
+  <!-- Левая нога — тень -->
+  <path d="M 1,0 C 1.5,3 4,6 6,8.5" stroke="rgba(0,0,0,0.28)" stroke-width="1.4" fill="none"/>
+  <!-- Правая нога — тень -->
+  <path d="M 11,0 C 10.5,3 8,6 6,8.5" stroke="rgba(0,0,0,0.28)" stroke-width="1.4" fill="none"/>
+  <!-- Левая нога — блик -->
+  <path d="M 2,0 C 2.2,3.5 4.5,6.5 6,8" stroke="rgba(255,255,255,0.32)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <!-- Правая нога — блик -->
+  <path d="M 10,0 C 9.8,3.5 7.5,6.5 6,8" stroke="rgba(255,255,255,0.32)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+  <!-- === РЯД 2: половинки V на краях, образуют полные V при тайлинге (y=8..16) === -->
+  <!-- Правая нога V у x=0 — тень -->
+  <path d="M 5,8 C 4,10.5 2,13 0,16.5" stroke="rgba(0,0,0,0.28)" stroke-width="1.4" fill="none"/>
+  <!-- Левая нога V у x=12 — тень -->
+  <path d="M 7,8 C 8,10.5 10,13 12,16.5" stroke="rgba(0,0,0,0.28)" stroke-width="1.4" fill="none"/>
+  <!-- Правая нога V у x=0 — блик -->
+  <path d="M 4,8 C 3.5,10.5 1.5,13.5 0,16" stroke="rgba(255,255,255,0.32)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <!-- Левая нога V у x=12 — блик -->
+  <path d="M 8,8 C 8.5,10.5 10.5,13.5 12,16" stroke="rgba(255,255,255,0.32)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Тёмные разделители между столбцами петель -->
+  <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(0,0,0,0.15)" stroke-width="0.8"/>
+  <line x1="12" y1="0" x2="12" y2="8" stroke="rgba(0,0,0,0.15)" stroke-width="0.8"/>
+  <line x1="6" y1="8" x2="6" y2="16" stroke="rgba(0,0,0,0.15)" stroke-width="0.8"/>
+</svg>

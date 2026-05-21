@@ -1,0 +1,439 @@
+.modal-overlay {
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 2vw;
+    border-radius: 1vw;
+    width: 90%;
+    max-width: 35vw;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 0.3vw 0.6vw rgba(0, 0, 0, 0.15);
+}
+
+/* === Заголовок модалки === */
+.modal-title {
+    font-size: 1.8vw;
+    font-weight: 600;
+    color: #073384;
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+    margin: 0 0 1.5vw 0;
+}
+
+/* === Синие инпуты (по дизайну Figma) === */
+.modal-input-blue,
+.modal-select-blue,
+.modal-textarea-blue {
+    width: 100%;
+    padding: 0.7vw 1vw;
+    margin: 0.5vw 0;
+    font-size: 1.1vw;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #7BA5FF;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.6vw;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.modal-input-blue::placeholder,
+.modal-textarea-blue::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.modal-select-blue {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1vw center;
+    background-size: 1.2vw;
+    padding-right: 2.5vw;
+}
+
+.modal-select-blue option {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.modal-textarea-blue {
+    resize: vertical;
+    min-height: 5vw;
+}
+
+/* === Строка с несколькими полями === */
+.modal-row {
+    display: flex;
+    gap: 1vw;
+    margin: 0.5vw 0;
+}
+
+.modal-row > * {
+    flex: 1;
+}
+
+.modal-row-3 {
+    flex-wrap: wrap;
+}
+
+.modal-row-3 > * {
+    flex: 1 1 30%;
+    min-width: 8vw;
+}
+
+/* === Заголовки секций === */
+.modal-section-title {
+    font-size: 1.3vw;
+    font-weight: 600;
+    color: #073384;
+    font-family: 'Montserrat', sans-serif;
+    margin: 1vw 0 0.3vw;
+    text-align: center;
+}
+
+.modal-subsection-title {
+    font-size: 1vw;
+    font-weight: 500;
+    color: #073384;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0.5vw 0 0.3vw;
+    display: block;
+}
+
+/* === Галерея изображений в модалке === */
+.modal-images-gallery {
+    display: flex;
+    gap: 0.8vw;
+    flex-wrap: wrap;
+    margin-bottom: 0.8vw;
+}
+
+.modal-image-thumb {
+    width: 6vw;
+    height: 6vw;
+    border-radius: 0.6vw;
+    overflow: hidden;
+    position: relative;
+    background-color: #7BA5FF;
+}
+
+.modal-image-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1vw;
+}
+
+.modal-image-remove {
+    position: absolute;
+    top: 0.2vw;
+    right: 0.2vw;
+    background: rgba(220, 53, 69, 0.85);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 1.4vw;
+    height: 1.4vw;
+    font-size: 0.9vw;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.modal-image-remove:hover {
+    background: rgba(220, 53, 69, 1);
+}
+
+/* === Кнопка загрузки файла === */
+.modal-upload-btn {
+    display: inline-block;
+    padding: 0.5vw 1.5vw;
+    font-size: 1vw;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    color: #073384;
+    background-color: #ffffff;
+    border: 2px solid #073384;
+    border-radius: 2.4vw;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 1vw;
+}
+
+.modal-upload-btn:hover {
+    background-color: #073384;
+    color: #ffffff;
+}
+
+/* === Кнопки действий === */
+.modal-actions {
+    display: flex;
+    gap: 1.5vw;
+    margin-top: 1.5vw;
+}
+
+.modal-btn-outline {
+    padding: 0.7vw 2.5vw;
+    font-size: 1.1vw;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    color: #073384;
+    background-color: #ffffff;
+    border: 2px solid #073384;
+    border-radius: 2.4vw;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-btn-outline:hover {
+    background-color: #073384;
+    color: #ffffff;
+}
+
+.modal-btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* === Старые стили (обратная совместимость) === */
+.modal-close-btn {
+    position: absolute;
+    top: 0.8vw;
+    right: 0.8vw;
+    width: 3vw;
+    font-size: 1.5vw;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #073384;
+}
+
+.modal-input,
+.modal-select {
+    width: 100%;
+    padding: 0.7vw 1vw;
+    margin: 0.7vw 0;
+    font-size: 1.1vw;
+    border: 2px solid #7BA5FF;
+    border-radius: 0.6vw;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.modal-input:focus,
+.modal-select:focus {
+    border-color: #073384;
+}
+
+.modal-input-error {
+    border: 2px solid #dc3545;
+}
+
+.modal-btn {
+    width: 100%;
+    padding: 0.8vw;
+    font-size: 1.2vw;
+    border: none;
+    border-radius: 2.4vw;
+    background-color: #7BA5FF;
+    color: white;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.modal-btn:hover {
+    background-color: #5B8AEF;
+}
+
+.modal-btn:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.modal-btn-danger {
+    background-color: #dc3545;
+}
+
+.modal-btn-danger:hover {
+    background-color: #c82333;
+}
+
+.modal-select-container {
+    margin: 0.7vw 0;
+}
+
+.modal-select-container-error .react-select__control {
+    border: 2px solid #dc3545 !important;
+}
+
+.react-select__control {
+    border: 2px solid #7BA5FF;
+    border-radius: 0.6vw;
+    font-size: 1.1vw;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.react-select__control--is-focused {
+    border-color: #073384;
+    box-shadow: none;
+}
+
+.react-select__menu {
+    z-index: 1000;
+}
+
+.react-select__option--is-selected {
+    background-color: #7BA5FF;
+    color: white;
+}
+
+.react-select__option--is-focused {
+    background-color: #EBF0FF;
+}
+
+.modal-error-message {
+    color: #dc3545;
+    font-size: 0.9vw;
+    margin-top: 0.7vw;
+    text-align: center;
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        max-width: 90vw;
+        padding: 4vw;
+        border-radius: 3vw;
+        max-height: 80vh;
+    }
+
+    .modal-title {
+        font-size: 5vw;
+        margin-bottom: 3vw;
+    }
+
+    .modal-input-blue,
+    .modal-select-blue,
+    .modal-textarea-blue {
+        font-size: 3.5vw;
+        padding: 2vw 3vw;
+        margin: 1.5vw 0;
+        border-radius: 2vw;
+    }
+
+    .modal-select-blue {
+        background-size: 3vw;
+        padding-right: 6vw;
+        background-position: right 2vw center;
+    }
+
+    .modal-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .modal-row-3 {
+        flex-direction: column;
+    }
+
+    .modal-row-3 > * {
+        min-width: 100%;
+    }
+
+    .modal-section-title {
+        font-size: 4vw;
+        margin: 3vw 0 1vw;
+    }
+
+    .modal-subsection-title {
+        font-size: 3vw;
+        margin: 2vw 0 1vw;
+    }
+
+    .modal-images-gallery {
+        gap: 2vw;
+    }
+
+    .modal-image-thumb {
+        width: 18vw;
+        height: 18vw;
+    }
+
+    .modal-image-remove {
+        width: 5vw;
+        height: 5vw;
+        font-size: 3vw;
+    }
+
+    .modal-upload-btn {
+        font-size: 3vw;
+        padding: 2vw 4vw;
+        border-radius: 5vw;
+    }
+
+    .modal-actions {
+        gap: 3vw;
+        margin-top: 3vw;
+    }
+
+    .modal-btn-outline {
+        font-size: 3.5vw;
+        padding: 2vw 4vw;
+        border-radius: 5vw;
+    }
+
+    .modal-close-btn {
+        width: 8vw;
+        font-size: 5vw;
+        top: 2vw;
+        right: 2vw;
+    }
+
+    .modal-input,
+    .modal-select {
+        font-size: 3.5vw;
+        padding: 2vw 3vw;
+        margin: 2vw 0;
+    }
+
+    .modal-btn {
+        font-size: 3.5vw;
+        padding: 2.5vw;
+        border-radius: 5vw;
+    }
+
+    .modal-error-message {
+        font-size: 3vw;
+    }
+}

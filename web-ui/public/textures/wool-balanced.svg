@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">
+  <!-- Сбалансированная полушерсть: средние V-петли с заметной фактурой -->
+  <g opacity="0.48">
+    <!-- Ряд 1 -->
+    <path d="M0,9 C0,2.5 7,2.5 7,9" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M7,9 C7,2.5 14,2.5 14,9" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M14,9 C14,2.5 21,2.5 21,9" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M21,9 C21,2.5 28,2.5 28,9" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <!-- Тени ряд 1 -->
+    <path d="M0,11 C0,5 7,5 7,11" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M7,11 C7,5 14,5 14,11" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M14,11 C14,5 21,5 21,11" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M21,11 C21,5 28,5 28,11" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <!-- Ряд 2 (смещение) -->
+    <path d="M-3.5,27 C-3.5,20.5 3.5,20.5 3.5,27" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M3.5,27 C3.5,20.5 10.5,20.5 10.5,27" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M10.5,27 C10.5,20.5 17.5,20.5 17.5,27" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M17.5,27 C17.5,20.5 24.5,20.5 24.5,27" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M24.5,27 C24.5,20.5 31.5,20.5 31.5,27" stroke="rgba(255,255,255,0.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <!-- Тени ряд 2 -->
+    <path d="M-3.5,29 C-3.5,23 3.5,23 3.5,29" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M3.5,29 C3.5,23 10.5,23 10.5,29" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M10.5,29 C10.5,23 17.5,23 17.5,29" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M17.5,29 C17.5,23 24.5,23 24.5,29" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+    <path d="M24.5,29 C24.5,23 31.5,23 31.5,29" stroke="rgba(0,0,0,0.15)" stroke-width="0.8" fill="none"/>
+  </g>
+</svg>

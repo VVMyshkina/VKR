@@ -1,0 +1,513 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f9f9f9;
+}
+
+.product-container {
+    background: white;
+    margin-top: var(--header-offset-desktop);
+    width: 100vw;
+    font-family: 'Montserrat', sans-serif;
+    padding: 3vw var(--page-side-desktop) 8vw;
+}
+
+.product-breadcrumb {
+    display: flex;
+    gap: 0.35vw;
+    margin-bottom: 1.6vw;
+    font-size: 1vw;
+    color: #4b5563;
+}
+
+.product-breadcrumb a {
+    color: #4b5563;
+    text-decoration: none;
+}
+
+/* --- Layout --- */
+.product-content {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 3vw;
+    margin-bottom: 2rem;
+}
+
+/* --- Left Column: Images --- */
+.product-image-wrapper {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+.image-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    height: 26.98vw;
+}
+
+/* Миниатюры (список слева) */
+.thumbnail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+    width: 8.6vw;
+    height: 26.98vw;
+    overflow-y: auto; /* Включаем вертикальный скролл */
+
+    /* Скрытие скроллбара для Firefox */
+    scrollbar-width: none;
+}
+
+/* Скрытие скроллбара для Chrome, Safari and Opera */
+.thumbnail-list::-webkit-scrollbar {
+    display: none;
+}
+
+.thumbnail-wrapper {
+    width: 8.6vw;
+    height: 9.32vw;
+    flex-shrink: 0; /* Запрещаем сжатие миниатюр */
+    position: relative;
+    cursor: pointer;
+    border-radius: 1vw;
+    overflow: hidden;
+    background-color: #e5e5e5;
+}
+
+.thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.active-thumb-wrapper .thumbnail {
+    opacity: 1;
+}
+
+/* Главное изображение */
+.main-image-container {
+    width: 29.0625vw;
+    height: 26.98vw;
+    border-radius:1.09vw;
+    overflow: hidden;
+    background-color: #dcdcdc;
+    position: relative;
+}
+
+.active-image {
+    width: 29.0625vw;
+    height: 26.98vw;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+}
+
+/* --- Right Column: Info --- */
+.product-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+}
+
+.product-title-card {
+    font-family: 'Advent Pro', sans-serif;
+    font-size: 2.5vw;
+    line-height: 1;
+    font-weight: 400;
+    color: #073384;
+    margin: 0;
+}
+
+.characteristics-list {
+    list-style: none;
+    padding: 0;
+    padding-top: 2vw;
+    margin: 0;
+    width: 100%;
+}
+
+.characteristic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: #333;
+    padding: 0.7vw 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.characteristic-item:last-child {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.char-label {
+    font-weight: 500;
+    font-size: 0.9375vw;
+    color: #000;
+    flex-shrink: 0;
+}
+
+.char-value {
+    font-weight: 400;
+    font-size: 0.83vw;
+    color: #000;
+    text-align: right;
+    flex-grow: 1;
+}
+
+/* --- Price & Button --- */
+.product-actions {
+    margin-top: 0;
+}
+
+.product-price {
+    margin-top: 2vw;
+    font-size: 2.5vw;
+    font-weight: 500;
+    color: #2663D5;
+    margin-bottom: 0;
+}
+
+.add-to-cart-product-card {
+    width: 100%;
+    margin-top: 0.95vw;
+    background-color: #7BA5FF;
+    color: white;
+    font-weight: 600;
+    font-size: 1.67vw;
+    height: 4.43vw;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(125, 160, 255, 0.3);
+}
+
+.add-to-cart-product-card:hover {
+    background-color: #668ee6;
+}
+
+.product-cart-notice {
+    width: 100%;
+    max-height: 0;
+    margin-top: 0;
+    padding: 0 1.3vw;
+    overflow: hidden;
+    border-radius: 0.9vw;
+    background: rgba(123, 165, 255, 0.16);
+    color: #073384;
+    font-size: 1vw;
+    line-height: 1.35;
+    opacity: 0;
+    transform: translateY(-0.4vw);
+    transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease, margin-top 0.35s ease, padding 0.35s ease;
+}
+
+.product-cart-notice.is-visible {
+    max-height: 4vw;
+    margin-top: 0.8vw;
+    padding: 0.8vw 1.3vw;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Description --- */
+.description-section {
+    margin-top: 4.427vw;
+}
+
+.product-description {
+    font-size: 1.15vw;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* --- Modal --- */
+.image-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8); /* Темная подложка */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer; /* Показывает, что можно кликнуть для закрытия */
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default; /* Возвращаем обычный курсор на области контента */
+}
+
+.modal-image {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    user-select: none;
+    pointer-events: none; /* Пропускаем клики сквозь картинку, чтобы работали зоны */
+}
+
+/* Невидимые зоны навигации */
+.modal-click-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%; /* Зона клика занимает 30% ширины с каждой стороны */
+    z-index: 10;
+    cursor: pointer;
+}
+
+.modal-click-zone.left {
+    left: 0;
+}
+
+.modal-click-zone.right {
+    right: 0;
+}
+
+/* Можно добавить ховер эффект для понимания, что тут можно кликнуть (опционально) */
+.modal-click-zone:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Edit Mode & Placeholders --- */
+.custom-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #2c509a;
+    font-size: 28px;
+    color: #2c509a;
+    padding: 5px;
+    outline: none;
+}
+
+.custom-input-characteristics {
+    border: none;
+    border-bottom: 1px solid #333;
+    width: 100%;
+    text-align: right;
+    font-size: 14px;
+    outline: none;
+}
+
+.upload-photo {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.upload-label-mini {
+    font-size: 24px;
+    color: #ccc;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-btn-mini {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(255, 0, 0, 0.7);
+    color: white;
+    border: none;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.admin-actions {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.edit-mode-btn {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Placeholders (упрощенно) */
+.placeholder-product { display: flex; gap: 40px; padding: 40px; max-width: 1200px; margin: 100px auto; }
+.placeholder-image-wrapper { display: flex; gap: 15px; }
+.placeholder-thumbs { display: flex; flex-direction: column; gap: 15px; }
+.placeholder-thumb { width: 90px; height: 90px; background: #eee; border-radius: 12px; }
+.placeholder-image { width: 450px; height: 450px; background: #eee; border-radius: 20px; }
+.placeholder-info { flex: 1; display: flex; flex-direction: column; }
+.placeholder-title { height: 30px; width: 60%; background: #eee; margin-bottom: 30px; }
+.placeholder-characteristic-item { height: 20px; background: #eee; margin-bottom: 15px; width: 100%; }
+.placeholder-price { height: 40px; width: 150px; background: #eee; margin-top: auto; margin-bottom: 20px; }
+.placeholder-button { height: 50px; width: 100%; background: #eee; border-radius: 10px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .product-content {
+        flex-direction: column;
+    }
+    .image-gallery {
+        flex-direction: column-reverse; /* Миниатюры под главным фото на мобилке */
+        height: auto;
+    }
+    .thumbnail-list {
+        flex-direction: row;
+        width: 100%;
+        height: 90px;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+    .main-image-container {
+        width: auto;
+        height: 70vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-container {
+        margin-top: var(--header-offset-mobile);
+        padding: 5.75vw 10vw 14vw;
+    }
+
+    .product-breadcrumb {
+        gap: 0.7vw;
+        margin-bottom: 5.75vw;
+        font-size: 2.45vw;
+    }
+
+    .product-content {
+        gap: 4.5vw;
+        margin-bottom: 7vw;
+    }
+
+    .product-image-wrapper,
+    .product-details,
+    .description-section {
+        width: 100%;
+    }
+
+    .image-gallery {
+        gap: 3.25vw;
+        align-items: center;
+    }
+
+    .thumbnail-list {
+        gap: 3.25vw;
+        width: 100%;
+        height: auto;
+        padding-bottom: 0;
+        justify-content: center;
+    }
+
+    .thumbnail-wrapper {
+        width: 17.5vw;
+        height: 18.5vw;
+        border-radius: 2vw;
+    }
+
+    .main-image-container,
+    .active-image {
+        width: 80vw;
+        height: 86.75vw;
+        border-radius: 2vw;
+    }
+
+    .product-title-card {
+        width: 100%;
+        font-size: 7vw;
+        line-height: 1.05;
+    }
+
+    .characteristics-list {
+        padding-top: 4.5vw;
+    }
+
+    .characteristic-item {
+        padding: 1.9vw 0;
+        gap: 2.5vw;
+    }
+
+    .char-label,
+    .char-value {
+        font-size: 2.25vw;
+    }
+
+    .product-price {
+        margin-top: 4.8vw;
+        font-size: 6.9vw;
+    }
+
+    .product-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .add-to-cart-product-card {
+        width: 66vw;
+        height: 8.25vw;
+        margin: 4vw auto 0;
+        border-radius: 4.2vw;
+        font-size: 3.6vw;
+        box-shadow: none;
+    }
+
+    .product-cart-notice {
+        width: 66vw;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 3vw;
+        border-radius: 3vw;
+        font-size: 2.95vw;
+        line-height: 1.35;
+        transform: translateY(-1vw);
+    }
+
+    .product-cart-notice.is-visible {
+        max-height: 16vw;
+        margin-top: 2.25vw;
+        padding: 2.1vw 3vw;
+        transform: translateY(0);
+    }
+
+    .description-section {
+        margin-top: 4vw;
+    }
+
+    .product-description {
+        font-size: 2.75vw;
+        line-height: 1.55;
+    }
+}
